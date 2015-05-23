@@ -1,13 +1,15 @@
 # Supported SOAP operations
 
-1. Add a song
-2. Get a single song
-3. Add an album
-4. Get a single album
-5. Get a list of songs
-6. Get a list of albums
-7. Add a song to an album
-8. Get a list of songs on an album
+Description | Request | Response
+--- | --- | ---
+Add a song                      | `addSongRequest`          | `addSongResponse`
+Get a single song               | `getSongRequest`          | `getSongResponse` 
+Add an album                    | `addAlbumRequest`         | `addAlbumResponse` 
+Get a single album              | `getAlbumRequest`         | `getAlbumResponse`
+Get a list of songs             | `getSongListRequest`      | `getSongListResponse` 
+Get a list of albums            | `getAlbumListRequest`     | `getAlbumListResponse` 
+Add a song to an album          | `addAlbumSongRequest`     | `addAlbumSongResponse`
+Get a list of songs on an album | `getAlbumSongListRequest`  | `getAlbumSongListResponse` 
 
 # Authentication
 An API token is required for all operations.
