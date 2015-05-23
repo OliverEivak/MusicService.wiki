@@ -1,4 +1,6 @@
-# Supported SOAP operations
+# SOAP API documentation
+
+## Supported SOAP operations
 
 Description | Name | Request | Response
 --- | --- | --- | ---
@@ -11,10 +13,10 @@ Get a list of albums            | `getAlbumList`     | `getAlbumListRequest`    
 Add a song to an album          | `addAlbumSong`     | `addAlbumSongRequest`      | `addAlbumSongResponse`
 Get a list of songs on an album | `getAlbumSongList` | `getAlbumSongListRequest`  | `getAlbumSongListResponse` 
 
-# Authentication
+## Authentication
 An API token is required for all operations.
 
-# Add a song
+## Add a song
 Successful creation of a song returns the same song.
 
 **Input**
@@ -90,7 +92,7 @@ Example response:
 </S:Envelope>
 ```
 
-# Get a single song
+## Get a single song
 Returns the song with the specified id.
 
 **Input**
@@ -146,7 +148,7 @@ Example response:
 </S:Envelope>
 ```
 
-# Add an album
+## Add an album
 Successful creation of an album returns the same album.
 
 **Input**
@@ -209,7 +211,7 @@ Example response:
 </S:Envelope>
 ```
 
-# Get a single album
+## Get a single album
 Returns the album with the specified id.
 
 **Input**
@@ -284,7 +286,7 @@ Example response:
 </S:Envelope>
 ```
 
-# Get a list of songs
+## Get a list of songs
 Returns a list of songs, allows the use of optional filters.
 
 **Input**
@@ -381,7 +383,7 @@ Example response:
 </S:Envelope>
 ```
 
-# Get a list of albums
+## Get a list of albums
 Returns a list of albums, allows the use of optional filters.
 
 **Input**
@@ -509,7 +511,7 @@ Example response:
 </S:Envelope>
 ```
 
-# Add a song to an album
+## Add a song to an album
 Adds a song to an album and returns the added song if the operation is successful.
 
 **Input**
@@ -567,7 +569,7 @@ Example response:
 </S:Envelope>
 ```
 
-# Get a list of songs on an album
+## Get a list of songs on an album
 Returns a list of songs on a specified album.
 
 **Input**
