@@ -1,10 +1,8 @@
-# REST API documentation
- 
 # Add a song
   POST /songs
 Input
 Name | Type | Description
---- | ---| ---
+--- | --- | ---
 token     | string  | **Required: ** API token.
 title     | string  | **Required: ** Title of the song. 
 artist    | string  | **Required: ** Performing artist. 
