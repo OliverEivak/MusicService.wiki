@@ -9,9 +9,9 @@
 8. Get a list of songs on an album
 
 # Authentication
-All ```GET``` methods use ```?token=qwerty``` style in the path for API tokens. 
+All ```GET``` methods use ```?token=qwerty``` style in the path for API tokens.
 
-All ```POST``` methods expect to receive the token with the rest of the query parameters in the message body. 
+All ```POST``` methods expect to receive the token with the rest of the query parameters in the message body.
 
 # Add a song
     POST /songs
@@ -234,4 +234,183 @@ Example response:
       }
    ]}
 }
+```
+
+# Get a list of songs
+    GET /songs
+Returns a list of songs, allows the use of optional filters.
+
+**Input**
+
+Name | Type | Description | Example value
+--- | --- | --- | ---
+`token`     | `string`  | **Required**:  API token.         | qwerty
+`title`     | `string`  | Title of the song.                | Cough Syrup
+`artist`    | `string`  | Performing artist.                | Young the Giant
+`year`      | `integer` | Year of release.                  | 2011
+`length`    | `integer` | Length in seconds.                | 250
+`composer`  | `string`  | Music author.                     | Young the Giant
+`writer`    | `string`  | Lyrics author.                    | Young the Giant
+`bpm`       | `integer` | Beats per minute.                 | 129
+`publisher` | `string`  | Publisher of the song.            | Roadrunner
+
+Example request:
+```
+/songs?token=qwerty&year=2011
+```
+
+**Response**
+
+Name | Type | Description
+--- | --- | ---
+`song`| `object` | An object of song.
+
+For each `song` object:
+
+Name | Type | Description | Example value
+--- | --- | --- | ---
+`id`        | `string`  | **Required**:  Song identifier.   | 0
+`title`     | `string`  | **Required**:  Title of the song. | Cough Syrup
+`artist`    | `string`  | **Required**:  Performing artist. | Young the Giant
+`year`      | `integer` | **Required**:  Year of release.   | 2011
+`length`    | `integer` | **Required**:  Length in seconds. | 250
+`composer`  | `string`  | Music author.                     | Young the Giant
+`writer`    | `string`  | Lyrics author.                    | Young the Giant
+`bpm`       | `integer` | Beats per minute.                 | 129
+`publisher` | `string`  | Publisher of the song.            | Roadrunner
+
+Example response:
+```json
+{"song": [
+      {
+      "id": 0,
+      "title": "Cough Syrup",
+      "artist": "Young the Giant",
+      "year": 2011,
+      "length": 250,
+      "composer": "",
+      "writer": "",
+      "bpm": 129,
+      "publisher": ""
+   },
+      {
+      "id": 1,
+      "title": "Apartment",
+      "artist": "Young the Giant",
+      "year": 2011,
+      "length": 236,
+      "composer": "",
+      "writer": "",
+      "bpm": 110,
+      "publisher": "Roadrunner records"
+   }
+]}
+```
+
+# Get a list of albums
+    GET /albums
+Returns a list of albums, allows the use of optional filters.
+
+**Input**
+
+Name | Type | Description | Example value
+--- | --- | --- | ---
+`token`     | `string`  | **Required**:  API token.          | qwerty
+`title`     | `string`  | **Required**:  Title of the album. | Bye Bye 17
+`artist`    | `string`  | **Required**:  Performing artist.  | Har Mar Superstar
+`year`      | `integer` | **Required**:  Year of release.    | 2013
+`publisher` | `string`  | Publisher of the album.            | Cult Records
+`genre`     | `string`  | Genre of the album.                | Indie & Lo-Fi
+
+Example request:
+```
+GET /albums?token=qwerty&genre=Indie
+```
+
+**Response**
+
+Name | Type | Description
+--- | --- | ---
+`album`| `object` | An object of album.
+
+For each `album` object:
+
+Name | Type | Description | Example value
+--- | --- | --- | ---
+`id`        | `string`  | **Required**:  Album identifier.   | 0
+`title`     | `string`  | **Required**:  Title of the album. | Bye Bye 17
+`artist`    | `string`  | **Required**:  Performing artist.  | Har Mar Superstar
+`year`      | `integer` | **Required**:  Year of release.    | 2013
+`publisher` | `string`  | Publisher of the album.            | Cult Records
+`genre`     | `string`  | Genre of the album.                | Indie & Lo-Fi
+`albumSongList` | `object`  | **Required** List of songs on the album, may be empty. |
+
+Example response:
+```json
+{"album": [
+      {
+      "id": 0,
+      "title": "Young the Giant",
+      "artist": "Young the Giant",
+      "year": 2011,
+      "publisher": "Roadrunner Records",
+      "genre": "Indie rock",
+      "albumSongList": {"albumSong":       [
+                  {
+            "id": 0,
+            "title": "Cough Syrup",
+            "artist": "Young the Giant",
+            "year": 2011,
+            "length": 250,
+            "composer": "",
+            "writer": "",
+            "bpm": 129,
+            "publisher": ""
+         },
+                  {
+            "id": 1,
+            "title": "Apartment",
+            "artist": "Young the Giant",
+            "year": 2011,
+            "length": 236,
+            "composer": "",
+            "writer": "",
+            "bpm": 110,
+            "publisher": "Roadrunner records"
+         }
+      ]}
+   },
+      {
+      "id": 1,
+      "title": "Bye Bye 17",
+      "artist": "Har Mar Superstar",
+      "year": 2013,
+      "publisher": "Cult Records",
+      "genre": "Indie & Lo-Fi",
+      "albumSongList": {"albumSong":       [
+                  {
+            "id": 2,
+            "title": "Lady, You Shot Me",
+            "artist": "Har Mar Superstar",
+            "year": 2013,
+            "length": 181,
+            "composer": "",
+            "writer": "",
+            "bpm": 111,
+            "publisher": "Cult Records"
+         },
+                  {
+            "id": 3,
+            "title": "Restless Leg",
+            "artist": "Har Mar Superstar",
+            "year": 2013,
+            "length": 216,
+            "composer": "",
+            "writer": "",
+            "bpm": 100,
+            "publisher": "Cult Records"
+         }
+      ]}
+   }
+]}
 ```
