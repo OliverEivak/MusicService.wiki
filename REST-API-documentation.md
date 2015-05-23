@@ -1,6 +1,21 @@
+# Supported REST operations
+1. Add a song
+2. Get a single song
+3. Add an album
+4. Get a single album
+5. Get a list of songs
+6. Get a list of albums
+7. Add a song to an album
+8. Get a list of songs on an album
+
+# Authentication
+All ```GET``` methods use ```?token=qwerty``` style in the path for API tokens. 
+
+All ```POST``` methods expect to receive the token with the rest of the query parameters in the message body. 
+
 # Add a song
     POST /songs
-Successful creation of a song returns the same song. 
+Successful creation of a song returns the same song.
 
 **Input**
 
@@ -15,10 +30,10 @@ Name | Type | Description | Example value
 `writer`    | `string`  | Lyrics author.                    | Young the Giant
 `bpm`       | `integer` | Beats per minute.                 | 129
 `publisher` | `string`  | Publisher of the song.            | Roadrunner
- 
+
 `year` and `length` must be > 0.
 
-Example request: 
+Example request:
 ```json
 {
    "token": "qwerty",
@@ -31,7 +46,19 @@ Example request:
 
 **Response**
 
-Example response: 
+Name | Type | Description | Example value
+--- | --- | --- | ---
+`id`        | `string`  | **Required**:  Song identifier.   | 0
+`title`     | `string`  | **Required**:  Title of the song. | Cough Syrup
+`artist`    | `string`  | **Required**:  Performing artist. | Young the Giant
+`year`      | `integer` | **Required**:  Year of release.   | 2011
+`length`    | `integer` | **Required**:  Length in seconds. | 250
+`composer`  | `string`  | Music author.                     | Young the Giant
+`writer`    | `string`  | Lyrics author.                    | Young the Giant
+`bpm`       | `integer` | Beats per minute.                 | 129
+`publisher` | `string`  | Publisher of the song.            | Roadrunner
+
+Example response:
 ```json
 {
    "id": 0,
@@ -57,17 +84,26 @@ Name | Type | Description | Example value
 `token`     | `string`  | **Required**:  API token.         | qwerty
 `id`        | `string`  | **Required**:  Id of the song.    | 1
 
-Example request: 
-```json
-{
-   "token": "qwerty",
-   "id": 1
-}
+Example request:
+```
+GET /songs/1?token=qwerty
 ```
 
 **Response**
 
-Example response: 
+Name | Type | Description | Example value
+--- | --- | --- | ---
+`id`        | `string`  | **Required**:  Song identifier.   | 1
+`title`     | `string`  | **Required**:  Title of the song. | Apartment
+`artist`    | `string`  | **Required**:  Performing artist. | Young the Giant
+`year`      | `integer` | **Required**:  Year of release.   | 2011
+`length`    | `integer` | **Required**:  Length in seconds. | 236
+`composer`  | `string`  | Music author.                     | Young the Giant
+`writer`    | `string`  | Lyrics author.                    | Young the Giant
+`bpm`       | `integer` | Beats per minute.                 | 110
+`publisher` | `string`  | Publisher of the song.            | Roadrunner
+
+Example response:
 ```json
 {
    "id": 1,
@@ -79,5 +115,123 @@ Example response:
    "writer": "",
    "bpm": 110,
    "publisher": "Roadrunner records"
+}
+```
+
+# Add an album
+    POST /albums
+Successful creation of an album returns the same album.
+
+**Input**
+
+Name | Type | Description | Example value
+--- | --- | --- | ---
+`token`     | `string`  | **Required**:  API token.          | qwerty
+`title`     | `string`  | **Required**:  Title of the album. | Bye Bye 17
+`artist`    | `string`  | **Required**:  Performing artist.  | Har Mar Superstar
+`year`      | `integer` | **Required**:  Year of release.    | 2013
+`publisher` | `string`  | Publisher of the album.            | Cult Records
+`genre`     | `string`  | Genre of the album.                | Indie & Lo-Fi
+
+`year` must be > 0.
+
+Example request:
+```json
+{
+   "token": "qwerty",
+   "title": "Bye Bye 17",
+   "artist": "Har Mar Superstar",
+   "year": 2013,
+   "publisher": "Cult Records",
+   "genre": ""
+}
+```
+
+**Response**
+
+Name | Type | Description | Example value
+--- | --- | --- | ---
+`id`        | `string`  | **Required**:  Album identifier.   | 1
+`title`     | `string`  | **Required**:  Title of the album. | Bye Bye 17
+`artist`    | `string`  | **Required**:  Performing artist.  | Har Mar Superstar
+`year`      | `integer` | **Required**:  Year of release.    | 2013
+`publisher` | `string`  | Publisher of the album.            | Cult Records
+`genre`     | `string`  | Genre of the album.                | Indie & Lo-Fi
+`albumSongList` | `object`  | **Required** List of songs on the album, empty at first.  |  
+
+Example response:
+```json
+{
+   "id": 1,
+   "title": "Bye Bye 17",
+   "artist": "Har Mar Superstar",
+   "year": 2013,
+   "publisher": "Cult Records",
+   "genre": "",
+   "albumSongList": {}
+}
+```
+
+# Get a single album
+    GET /albums/{id}
+Returns the album with the specified id.
+
+**Input**
+
+Name | Type | Description | Example value
+--- | --- | --- | ---
+`token`     | `string`  | **Required**:  API token.          | qwerty
+`id`        | `string`  | **Required**:  Id of the album.    | 0
+
+Example request:
+```
+GET /albums/0?token=qwerty
+```
+
+**Response**
+
+Name | Type | Description | Example value
+--- | --- | --- | ---
+`id`        | `string`  | **Required**:  Album identifier.   | 0
+`title`     | `string`  | **Required**:  Title of the album. | Young the Giant
+`artist`    | `string`  | **Required**:  Performing artist.  | Young the Giant
+`year`      | `integer` | **Required**:  Year of release.    | 2011
+`publisher` | `string`  | Publisher of the album.            | Roadrunner
+`genre`     | `string`  | Genre of the album.                | Indie rock
+`albumSongList` | `object`  | **Required** List of songs on the album, may be empty. |
+
+Example response:
+```json
+{
+   "id": 0,
+   "title": "Young the Giant",
+   "artist": "Young the Giant",
+   "year": 2011,
+   "publisher": "Roadrunner Records",
+   "genre": "",
+   "albumSongList": {"albumSong":    [
+            {
+         "id": 0,
+         "title": "Cough Syrup",
+         "artist": "Young the Giant",
+         "year": 2011,
+         "length": 250,
+         "composer": "",
+         "writer": "",
+         "bpm": 129,
+         "publisher": ""
+      },
+            {
+         "id": 1,
+         "title": "Apartment",
+         "artist": "Young the Giant",
+         "year": 2011,
+         "length": 236,
+         "composer": "",
+         "writer": "",
+         "bpm": 110,
+         "publisher": "Roadrunner records"
+      }
+   ]}
 }
 ```
