@@ -2,7 +2,7 @@
 
 Operation | Method | Resource
 --- | --- | ---
-Add a song                      | `POST` | `/songs`    
+Add a song                      | `POST` | `/songs`
 Get a single song               | `GET`  | `/songs/{id}`
 Add an album                    | `POST` | `/albums`
 Get a single album              | `GET`  | `/albums/{id}`
@@ -51,7 +51,7 @@ Example request:
 
 Name | Type | Description | Example value
 --- | --- | --- | ---
-`id`        | `string`  | **Required**:  Song identifier.   | 0
+`id`        | `integer` | **Required**:  Song identifier.   | 0
 `title`     | `string`  | **Required**:  Title of the song. | Cough Syrup
 `artist`    | `string`  | **Required**:  Performing artist. | Young the Giant
 `year`      | `integer` | **Required**:  Year of release.   | 2011
@@ -85,7 +85,7 @@ Returns the song with the specified id.
 Name | Type | Description | Example value
 --- | --- | --- | ---
 `token`     | `string`  | **Required**:  API token.         | qwerty
-`id`        | `string`  | **Required**:  Id of the song.    | 1
+`id`        | `integer` | **Required**:  Id of the song.    | 1
 
 Example request:
 ```
@@ -96,7 +96,7 @@ GET /songs/1?token=qwerty
 
 Name | Type | Description | Example value
 --- | --- | --- | ---
-`id`        | `string`  | **Required**:  Song identifier.   | 1
+`id`        | `integer` | **Required**:  Song identifier.   | 1
 `title`     | `string`  | **Required**:  Title of the song. | Apartment
 `artist`    | `string`  | **Required**:  Performing artist. | Young the Giant
 `year`      | `integer` | **Required**:  Year of release.   | 2011
@@ -154,7 +154,7 @@ Example request:
 
 Name | Type | Description | Example value
 --- | --- | --- | ---
-`id`        | `string`  | **Required**:  Album identifier.   | 1
+`id`        | `integer` | **Required**:  Album identifier.   | 1
 `title`     | `string`  | **Required**:  Title of the album. | Bye Bye 17
 `artist`    | `string`  | **Required**:  Performing artist.  | Har Mar Superstar
 `year`      | `integer` | **Required**:  Year of release.    | 2013
@@ -184,7 +184,7 @@ Returns the album with the specified id.
 Name | Type | Description | Example value
 --- | --- | --- | ---
 `token`     | `string`  | **Required**:  API token.          | qwerty
-`id`        | `string`  | **Required**:  Id of the album.    | 0
+`id`        | `integer` | **Required**:  Id of the album.    | 0
 
 Example request:
 ```
@@ -195,7 +195,7 @@ GET /albums/0?token=qwerty
 
 Name | Type | Description | Example value
 --- | --- | --- | ---
-`id`        | `string`  | **Required**:  Album identifier.   | 0
+`id`        | `integer` | **Required**:  Album identifier.   | 0
 `title`     | `string`  | **Required**:  Title of the album. | Young the Giant
 `artist`    | `string`  | **Required**:  Performing artist.  | Young the Giant
 `year`      | `integer` | **Required**:  Year of release.    | 2011
@@ -272,7 +272,7 @@ For each `song` object:
 
 Name | Type | Description | Example value
 --- | --- | --- | ---
-`id`        | `string`  | **Required**:  Song identifier.   | 0
+`id`        | `integer` | **Required**:  Song identifier.   | 0
 `title`     | `string`  | **Required**:  Title of the song. | Cough Syrup
 `artist`    | `string`  | **Required**:  Performing artist. | Young the Giant
 `year`      | `integer` | **Required**:  Year of release.   | 2011
@@ -340,7 +340,7 @@ For each `album` object:
 
 Name | Type | Description | Example value
 --- | --- | --- | ---
-`id`        | `string`  | **Required**:  Album identifier.   | 0
+`id`        | `integer` | **Required**:  Album identifier.   | 0
 `title`     | `string`  | **Required**:  Title of the album. | Bye Bye 17
 `artist`    | `string`  | **Required**:  Performing artist.  | Har Mar Superstar
 `year`      | `integer` | **Required**:  Year of release.    | 2013
@@ -420,7 +420,7 @@ Example response:
 
 # Add a song to an album
     POST /albums/{id}/addsong
-Adds a song to an album and returns the added song if the operation is successful. 
+Adds a song to an album and returns the added song if the operation is successful.
 
 **Input**
 
@@ -445,7 +445,7 @@ POST /albums/1/addsong
 
 Name | Type | Description | Example value
 --- | --- | --- | ---
-`id`        | `string`  | **Required**:  Song identifier.   | 2
+`id`        | `integer` | **Required**:  Song identifier.   | 2
 `title`     | `string`  | **Required**:  Title of the song. | Lady, You Shot Me
 `artist`    | `string`  | **Required**:  Performing artist. | Har Mar Superstar
 `year`      | `integer` | **Required**:  Year of release.   | 2013
@@ -472,7 +472,7 @@ Example response:
 
 # Get a list of songs on an album
     GET /albums/{id}/songs
-Returns a list of songs on a specified album. 
+Returns a list of songs on a specified album.
 
 **Input**
 
@@ -496,7 +496,7 @@ For each `albumSong` object:
 
 Name | Type | Description | Example value
 --- | --- | --- | ---
-`id`        | `string`  | **Required**:  Song identifier.   | 0
+`id`        | `integer` | **Required**:  Song identifier.   | 0
 `title`     | `string`  | **Required**:  Title of the song. | Cough Syrup
 `artist`    | `string`  | **Required**:  Performing artist. | Young the Giant
 `year`      | `integer` | **Required**:  Year of release.   | 2011
