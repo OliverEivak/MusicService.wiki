@@ -1,15 +1,18 @@
 # Supported REST operations
-1. Add a song
-2. Get a single song
-3. Add an album
-4. Get a single album
-5. Get a list of songs
-6. Get a list of albums
-7. Add a song to an album
-8. Get a list of songs on an album
+
+Operation | Method | Resource
+--- | --- | ---
+Add a song                      | `POST` | `/songs`    
+Get a single song               | `GET`  | `/songs/{id}`
+Add an album                    | `POST` | `/albums`
+Get a single album              | `GET`  | `/albums/{id}`
+Get a list of songs             | `GET`  | `/songs`
+Get a list of albums            | `GET`  | `/albums`
+Add a song to an album          | `POST` | `/albums/{id}/addsong`
+Get a list of songs on an album | `GET`  | `/albums/{id}/songs`
 
 # Authentication
-All ```GET``` methods use ```?token=qwerty``` style in the path for API tokens.
+All ```GET``` methods use ```?token=qwerty``` in the path for API tokens.
 
 All ```POST``` methods expect to receive the token with the rest of the query parameters in the message body.
 
