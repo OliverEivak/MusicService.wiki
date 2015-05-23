@@ -1,15 +1,15 @@
 # Supported SOAP operations
 
-Description | Request | Response
---- | --- | ---
-Add a song                      | `addSongRequest`          | `addSongResponse`
-Get a single song               | `getSongRequest`          | `getSongResponse` 
-Add an album                    | `addAlbumRequest`         | `addAlbumResponse` 
-Get a single album              | `getAlbumRequest`         | `getAlbumResponse`
-Get a list of songs             | `getSongListRequest`      | `getSongListResponse` 
-Get a list of albums            | `getAlbumListRequest`     | `getAlbumListResponse` 
-Add a song to an album          | `addAlbumSongRequest`     | `addAlbumSongResponse`
-Get a list of songs on an album | `getAlbumSongListRequest`  | `getAlbumSongListResponse` 
+Description | Name | Request | Response
+--- | --- | --- | ---
+Add a song                      | `addSong`          | `addSongRequest`           | `addSongResponse`
+Get a single song               | `getSong`          | `getSongRequest`           | `getSongResponse`
+Add an album                    | `addAlbum`         | `addAlbumRequest`          | `addAlbumResponse`
+Get a single album              | `getAlbum`         | `getAlbumRequest`          | `getAlbumResponse`
+Get a list of songs             | `getSongList`      | `getSongListRequest`       | `getSongListResponse`
+Get a list of albums            | `getAlbumList`     | `getAlbumListRequest`      | `getAlbumListResponse`
+Add a song to an album          | `addAlbumSong`     | `addAlbumSongRequest`      | `addAlbumSongResponse`
+Get a list of songs on an album | `getAlbumSongList` | `getAlbumSongListRequest`  | `getAlbumSongListResponse` 
 
 # Authentication
 An API token is required for all operations.
