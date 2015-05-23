@@ -1,4 +1,8 @@
-# Supported REST operations
+# REST API documentation
+
+Album data can be accessed from the `/albums/` endpoint and song data from the `/songs/` endpoint. Additionally all songs on an album can be found under `/albums/{id}/songs`.
+
+## Supported REST operations
 
 Operation | Method | Resource
 --- | --- | ---
@@ -11,12 +15,12 @@ Get a list of albums            | `GET`  | `/albums`
 Add a song to an album          | `POST` | `/albums/{id}/addsong`
 Get a list of songs on an album | `GET`  | `/albums/{id}/songs`
 
-# Authentication
+## Authentication
 All ```GET``` methods use ```?token=qwerty``` in the path for API tokens.
 
 All ```POST``` methods expect to receive the token with the rest of the query parameters in the message body.
 
-# Add a song
+## Add a song
     POST /songs
 Successful creation of a song returns the same song.
 
@@ -76,7 +80,7 @@ Example response:
 }
 ```
 
-# Get a single song
+## Get a single song
     GET /songs/{id}
 Returns the song with the specified id.
 
@@ -121,7 +125,7 @@ Example response:
 }
 ```
 
-# Add an album
+## Add an album
     POST /albums
 Successful creation of an album returns the same album.
 
@@ -175,7 +179,7 @@ Example response:
 }
 ```
 
-# Get a single album
+## Get a single album
     GET /albums/{id}
 Returns the album with the specified id.
 
@@ -239,7 +243,7 @@ Example response:
 }
 ```
 
-# Get a list of songs
+## Get a list of songs
     GET /songs
 Returns a list of songs, allows the use of optional filters.
 
@@ -310,7 +314,7 @@ Example response:
 ]}
 ```
 
-# Get a list of albums
+## Get a list of albums
     GET /albums
 Returns a list of albums, allows the use of optional filters.
 
@@ -418,7 +422,7 @@ Example response:
 ]}
 ```
 
-# Add a song to an album
+## Add a song to an album
     POST /albums/{id}/addsong
 Adds a song to an album and returns the added song if the operation is successful.
 
@@ -470,7 +474,7 @@ Example response:
 }
 ```
 
-# Get a list of songs on an album
+## Get a list of songs on an album
     GET /albums/{id}/songs
 Returns a list of songs on a specified album.
 
